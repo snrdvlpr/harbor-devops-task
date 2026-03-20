@@ -1,0 +1,27 @@
+stages:
+  - build
+  - test
+  - deploy
+
+variables:
+  ENABLE_PARALLEL_COMPRESSION: "1"
+  APP_DIR: "/app"
+
+build_artifact:
+  stage: build
+  script:
+    - bash /app/build_artifact.sh
+  artifacts:
+    paths:
+      - /app/artifact/service.tar.gz
+      - /app/artifact/service.tar.gz.sha256
+
+smoke_test:
+  stage: test
+  script:
+    - python3 -m py_compile /app/microservice.py
+
+deploy_staging:
+  stage: deploy
+  script:
+    - bash /app/deploy.sh

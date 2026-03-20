@@ -1,0 +1,5 @@
+service_name: orders-api
+database_url: postgresql://staging-db:5432/orders
+feature_flags:
+  async_ingest: true
+  rate_limit: true

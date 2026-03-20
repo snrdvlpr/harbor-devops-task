@@ -1,0 +1,11 @@
+[task]
+name = "broken-cicd-flaky-artifacts"
+description = "Fix an intermittently failing CI/CD pipeline caused by flaky build artifacts."
+difficulty = "hard"
+category = "devops"
+
+[environment]
+image = "broken-cicd-flaky-artifacts"
+
+[environment.runtime]
+python = "3.12"
